@@ -22,6 +22,8 @@ while true do
         elseif setHeight - sensor.getHeight() < 0 then
             signalTrim = signalTrim - 1
         end
+        if signalTrim < 0 then signalTrim = 0 end
+        if signalTrim > 15 then signalTrim = 15 end
         print("Adjusted signal trim to: " .. signalTrim)
     end
 end
