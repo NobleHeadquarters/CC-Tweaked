@@ -16,7 +16,7 @@ while true do
     print("Current signal strength is: " .. val)
 
     lastHeight = sensor.getHeight()
-    os.sleep(2)
+    os.sleep(0.5)
     if math.abs(setHeight - sensor.getHeight()) > 2 then
         if setHeight - sensor.getHeight() > 0 then
             signalTrim = signalTrim + 1
