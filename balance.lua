@@ -19,7 +19,7 @@ while true do
     if math.abs(setHeight - sensor.getHeight()) > 2 then
         if setHeight - sensor.getHeight() > 0 then
             signalTrim = signalTrim + 1
-        elseif setHeight - sensor.getHeight() > 0 then
+        elseif setHeight - sensor.getHeight() < 0 then
             signalTrim = signalTrim - 1
         end
         print("Adjusted signal trim to: " .. signalTrim)
