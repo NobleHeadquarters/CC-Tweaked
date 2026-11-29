@@ -12,7 +12,7 @@ while true do
     if val < 0 then val = 0 end
     if val > 15 then val = 15 end
     
-    redstone.setAnalogOutput("back", val)
+    redstone.setAnalogOutput("back", val + signalTrim)
     print("Current signal strength is: " .. val)
 
     lastHeight = sensor.getHeight()
@@ -23,7 +23,7 @@ while true do
         elseif setHeight - sensor.getHeight() < 0 then
             signalTrim = signalTrim - 1
         end
-        if signalTrim < 0 then signalTrim = 0 end
+        if signalTrim < -15 then signalTrim = -15 end
         if signalTrim > 15 then signalTrim = 15 end
         print("Adjusted signal trim to: " .. signalTrim)
     end
