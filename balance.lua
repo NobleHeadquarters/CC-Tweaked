@@ -19,6 +19,7 @@ while true do
     print("Goal altitude is " .. math.floor(setHeight) - 5)
     local difference = math.floor(setHeight) - 5 - math.floor(sensor.getHeight()) 
     print("Blocks to goal is " .. difference)
+    print("Signal trim is set to " .. signalTrim)
 
     lastHeight = sensor.getHeight()
 
@@ -30,6 +31,5 @@ while true do
         end
         if signalTrim < -15 then signalTrim = -15 end
         if signalTrim > 15 then signalTrim = 15 end
-        print("Adjusted signal trim to: " .. signalTrim)
     end
 end
