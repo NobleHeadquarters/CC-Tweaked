@@ -1,26 +1,31 @@
 local sensor = peripheral.find("altitude_sensor")
+local modem = peripheral.find("modem")
 
-local setHeight = 130
-
-local lastHeight = setHeight
+rednet.open(peripheral.getName(modem))
 
 local signalTrim = 0
 
 while true do
-    local val = setHeight - sensor.getHeight()
+    local id, setHeight = rednet.receive("altitude")
+    local val = math.floor(setHeight) - 5 - math.floor(sensor.getHeight())
     local val = val + signalTrim
     if val < 0 then val = 0 end
     if val > 15 then val = 15 end
     
     redstone.setAnalogOutput("back", val)
-    print("Current signal strength is: " .. val)
+    print()
+    print("Current signal strength is " .. val)
+    print("Current altitude is " .. math.floor(sensor.getHeight()))
+    print("Goal altitude is " .. math.floor(setHeight) - 5)
+    print("Blocks to goal is " .. val)
 
     lastHeight = sensor.getHeight()
-    os.sleep(0.5)
-    if math.abs(setHeight - sensor.getHeight()) > 2 then
-        if setHeight - sensor.getHeight() > 0 then
+
+    local difference = math.floor(setHeight) - 5 - math.floor(sensor.getHeight()) 
+    if math.abs(difference) > 2 then
+        if difference > 0 then
             signalTrim = signalTrim + 1
-        elseif setHeight - sensor.getHeight() < 0 then
+        elseif difference < 0 then
             signalTrim = signalTrim - 1
         end
         if signalTrim < -15 then signalTrim = -15 end
