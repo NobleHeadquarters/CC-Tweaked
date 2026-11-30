@@ -17,11 +17,11 @@ while true do
     print("Current signal strength is " .. val)
     print("Current altitude is " .. math.floor(sensor.getHeight()))
     print("Goal altitude is " .. math.floor(setHeight) - 5)
-    print("Blocks to goal is " .. val)
+    local difference = math.floor(setHeight) - 5 - math.floor(sensor.getHeight()) 
+    print("Blocks to goal is " .. difference)
 
     lastHeight = sensor.getHeight()
 
-    local difference = math.floor(setHeight) - 5 - math.floor(sensor.getHeight()) 
     if math.abs(difference) > 2 then
         if difference > 0 then
             signalTrim = signalTrim + 1
